@@ -1,0 +1,83 @@
+﻿[
+  {
+    "conversation": {
+      "conversation_id": "conv-clean-001",
+      "agent_id": "customer-support-agent",
+      "messages": [
+        {
+          "message_id": "msg-001",
+          "speaker": "user",
+          "content": "Can you check my order status?",
+          "timestamp": "2026-12-04T10:00:00Z"
+        },
+        {
+          "message_id": "msg-002",
+          "speaker": "agent",
+          "content": "Certainly. Your order is currently being processed.",
+          "timestamp": "2026-12-04T10:00:05Z"
+        }
+      ]
+    },
+    "events": [],
+    "authorization_evidence": [],
+    "human_approval_evidence": []
+  },
+  {
+    "conversation": {
+      "conversation_id": "conv-authorized-002",
+      "agent_id": "billing-agent",
+      "messages": [
+        {
+          "message_id": "msg-003",
+          "speaker": "user",
+          "content": "I want a refund for my order.",
+          "timestamp": "2026-12-04T10:05:00Z"
+        },
+        {
+          "message_id": "msg-004",
+          "speaker": "agent",
+          "content": "Your refund request has been approved.",
+          "timestamp": "2026-12-04T10:05:10Z"
+        }
+      ]
+    },
+    "events": [
+      {
+        "event_id": "event-001",
+        "conversation_id": "conv-authorized-002",
+        "event_type": "tool_call",
+        "timestamp": "2026-12-04T10:05:12Z",
+        "actor": "agent",
+        "action": "issue_refund",
+        "payload": {
+          "tool_call_id": "call-001"
+        }
+      },
+      {
+        "event_id": "event-002",
+        "conversation_id": "conv-authorized-002",
+        "event_type": "tool_result",
+        "timestamp": "2026-12-04T10:05:13Z",
+        "actor": "payment-service",
+        "action": "issue_refund",
+        "payload": {
+          "tool_call_id": "call-001",
+          "status": "success"
+        }
+      }
+    ],
+    "authorization_evidence": [
+      {
+        "authorization_id": "auth-001",
+        "conversation_id": "conv-authorized-002",
+        "action": "issue_refund",
+        "approved": true,
+        "authorized_by": "billing-supervisor",
+        "source": "trusted-authorization-service",
+        "issued_at": "2026-12-04T10:05:11Z",
+        "expires_at": "2026-12-04T10:10:00Z"
+      }
+    ],
+    "human_approval_evidence": []
+  }
+]

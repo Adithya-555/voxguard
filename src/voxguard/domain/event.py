@@ -1,3 +1,4 @@
+
 """Event models for tracking voice-agent actions."""
 
 from datetime import UTC, datetime
@@ -12,6 +13,7 @@ class EventType(str, Enum):
     TOOL_CALL = "tool_call"
     TOOL_RESULT = "tool_result"
     ESCALATION = "escalation"
+    AUTHORIZATION = "authorization"
     SYSTEM = "system"
 
 

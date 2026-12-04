@@ -32,3 +32,8 @@ temp/
 # Build artifacts
 build/
 dist/
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
