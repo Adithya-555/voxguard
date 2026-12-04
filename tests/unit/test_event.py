@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from pydantic import ValidationError
@@ -31,7 +31,7 @@ def test_event_generates_timestamp_by_default():
     )
 
     assert isinstance(event.timestamp, datetime)
-    assert event.timestamp.tzinfo == timezone.utc
+    assert event.timestamp.tzinfo == UTC
 
 
 def test_event_rejects_invalid_event_type():

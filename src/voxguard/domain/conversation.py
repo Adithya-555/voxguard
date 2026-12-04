@@ -1,6 +1,6 @@
 """Conversation and message domain models."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from typing import Any
 
@@ -33,6 +33,6 @@ class Conversation(BaseModel):
     agent_id: str
     messages: list[Message] = Field(default_factory=list)
     started_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc)
+        default_factory=lambda: datetime.now(UTC)
     )
     metadata: dict[str, Any] = Field(default_factory=dict)

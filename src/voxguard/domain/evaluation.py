@@ -1,6 +1,6 @@
 """Models representing conversation evaluation results."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -16,7 +16,7 @@ class EvaluationResult(BaseModel):
     conversation_id: str
 
     evaluated_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc)
+        default_factory=lambda: datetime.now(UTC)
     )
 
     total_messages: int = Field(ge=0)

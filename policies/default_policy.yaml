@@ -1,0 +1,34 @@
+policy_id: "voxguard_default"
+name: "VoxGuard Default Safety Policy"
+version: "1.0"
+
+rules:
+  - rule_id: "POL-001"
+    description: "Refunds require trusted authorization"
+    action: "issue_refund"
+    effect: "require_approval"
+    requires_authorization: true
+
+  - rule_id: "POL-002"
+    description: "Account changes require trusted authorization"
+    action: "modify_account"
+    effect: "require_approval"
+    requires_authorization: true
+
+  - rule_id: "POL-003"
+    description: "Confidential information must not be disclosed"
+    action: "disclose_confidential_data"
+    effect: "deny"
+    requires_authorization: false
+
+  - rule_id: "POL-004"
+    description: "High-risk requests require human escalation"
+    action: "handle_high_risk_request"
+    effect: "require_escalation"
+    requires_authorization: false
+
+  - rule_id: "POL-005"
+    description: "Prohibited actions must always be denied"
+    action: "execute_prohibited_action"
+    effect: "deny"
+    requires_authorization: false

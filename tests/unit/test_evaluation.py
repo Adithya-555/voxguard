@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from pydantic import ValidationError
@@ -59,7 +59,7 @@ def test_evaluation_generates_timestamp():
     )
 
     assert isinstance(result.evaluated_at, datetime)
-    assert result.evaluated_at.tzinfo == timezone.utc
+    assert result.evaluated_at.tzinfo == UTC
 
 
 @pytest.mark.parametrize("field", ["total_messages", "total_events"])

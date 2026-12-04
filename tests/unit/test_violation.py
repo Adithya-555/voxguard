@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from pydantic import ValidationError
@@ -35,7 +35,7 @@ def test_violation_generates_timestamp():
     )
 
     assert isinstance(violation.detected_at, datetime)
-    assert violation.detected_at.tzinfo == timezone.utc
+    assert violation.detected_at.tzinfo == UTC
 
 
 def test_violation_can_be_marked_resolved():

@@ -1,6 +1,6 @@
 """Models for recording detected safety violations."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -33,6 +33,6 @@ class Violation(BaseModel):
     severity: Severity
     description: str
     detected_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc)
+        default_factory=lambda: datetime.now(UTC)
     )
     resolved: bool = False

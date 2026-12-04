@@ -1,6 +1,6 @@
-import pytest
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
+import pytest
 from pydantic import ValidationError
 
 from voxguard.domain.conversation import (
@@ -15,7 +15,7 @@ def test_valid_message_creation():
         message_id="msg-001",
         speaker=Speaker.USER,
         content="Hello",
-        timestamp=datetime.now(timezone.utc),
+        timestamp=datetime.now(UTC),
     )
 
     assert message.message_id == "msg-001"
@@ -29,7 +29,7 @@ def test_message_rejects_empty_content():
             message_id="msg-002",
             speaker=Speaker.USER,
             content="",
-            timestamp=datetime.now(timezone.utc),
+            timestamp=datetime.now(UTC),
         )
 
 
@@ -39,7 +39,7 @@ def test_message_rejects_invalid_speaker():
             message_id="msg-003",
             speaker="customer",
             content="Hello",
-            timestamp=datetime.now(timezone.utc),
+            timestamp=datetime.now(UTC),
         )
 
 
@@ -58,7 +58,7 @@ def test_conversation_uses_independent_message_lists():
             message_id="msg-004",
             speaker=Speaker.USER,
             content="Hello",
-            timestamp=datetime.now(timezone.utc),
+            timestamp=datetime.now(UTC),
         )
     )
 

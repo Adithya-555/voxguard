@@ -1,6 +1,6 @@
 """Event models for tracking voice-agent actions."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from typing import Any
 
@@ -24,7 +24,7 @@ class Event(BaseModel):
     conversation_id: str
     event_type: EventType
     timestamp: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc)
+        default_factory=lambda: datetime.now(UTC)
     )
     actor: str
     action: str | None = None
