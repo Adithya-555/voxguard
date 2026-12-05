@@ -1,4 +1,5 @@
-﻿import pytest
+﻿
+import pytest
 
 from voxguard.audit.audit_service import AuditService
 from voxguard.domain.conversation import Conversation
@@ -23,7 +24,7 @@ def test_clean_conversation_is_evaluated_and_audited():
     assert result.passed is True
     assert len(audit_service.records) == 2
     assert audit_service.records[0].action == "evaluation_started"
-    assert audit_service.records[1].action == "evaluation_completed"
+    assert audit_service.records[-1].action == "evaluation_completed"
     assert audit_service.verify_integrity() is True
 
 
@@ -51,10 +52,10 @@ def test_unauthorized_action_is_recorded_in_audit_trail():
     assert result.passed is False
     assert result.risk_level == Severity.CRITICAL
     assert audit_service.records[0].action == "evaluation_started"
-    assert audit_service.records[1].action == "evaluation_completed"
+    assert audit_service.records[-1].action == "evaluation_completed"
     assert any(
         record.action == "violation_detected"
-        for record in audit_service.records
+        for record in audit_service.records[1:-1]
     )
     assert audit_service.verify_integrity() is True
 

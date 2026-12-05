@@ -1,4 +1,5 @@
-﻿"""Orchestrate conversation evaluation and audit recording."""
+﻿
+"""Orchestrate conversation evaluation and audit recording."""
 
 from voxguard.audit.audit_service import AuditService
 from voxguard.domain.authorization import (
@@ -49,17 +50,6 @@ def process_conversation(
         )
         raise
 
-    audit_service.append(
-        conversation_id=conversation_id,
-        action="evaluation_completed",
-        details={
-            "evaluation_id": result.evaluation_id,
-            "passed": result.passed,
-            "risk_level": result.risk_level.value,
-            "violation_count": len(result.violations),
-        },
-    )
-
     for violation in result.violations:
         audit_service.append(
             conversation_id=conversation_id,
@@ -71,5 +61,16 @@ def process_conversation(
                 "event_id": violation.event_id,
             },
         )
+
+    audit_service.append(
+        conversation_id=conversation_id,
+        action="evaluation_completed",
+        details={
+            "evaluation_id": result.evaluation_id,
+            "passed": result.passed,
+            "risk_level": result.risk_level.value,
+            "violation_count": len(result.violations),
+        },
+    )
 
     return result

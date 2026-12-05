@@ -87,3 +87,53 @@ def test_records_property_cannot_be_modified():
 
     assert isinstance(records, tuple)
     assert len(records) == 1
+
+def test_concurrent_appends_preserve_sequence_and_integrity():
+    from concurrent.futures import ThreadPoolExecutor
+
+    service = AuditService()
+    total_writes = 2000
+
+    def append_record(index):
+        return service.append(
+            f"conversation-{index}",
+            "concurrent_write",
+            {"index": index},
+        )
+
+    with ThreadPoolExecutor(max_workers=16) as executor:
+        records = list(executor.map(append_record, range(total_writes)))
+
+    snapshot = service.records
+
+    assert len(snapshot) == total_writes
+    assert sorted(record.sequence for record in records) == list(
+        range(1, total_writes + 1)
+    )
+    assert [record.sequence for record in snapshot] == list(
+        range(1, total_writes + 1)
+    )
+    assert service.verify_integrity()
+
+
+def test_mutating_input_and_returned_records_does_not_break_integrity():
+    service = AuditService()
+    details = {"nested": {"value": 1}}
+
+    record = service.append(
+        "test-conversation",
+        "test",
+        details,
+    )
+
+    details["nested"]["value"] = 2
+    assert service.verify_integrity()
+
+    record.details["nested"]["value"] = 3
+    assert service.verify_integrity()
+
+    snapshot = service.records
+    snapshot[0].details["nested"]["value"] = 4
+
+    assert service.records[0].details["nested"]["value"] == 1
+    assert service.verify_integrity()

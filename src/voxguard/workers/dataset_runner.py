@@ -1,5 +1,6 @@
 ﻿"""Execute complete datasets through the VoxGuard safety pipeline."""
 
+import argparse
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
@@ -88,3 +89,50 @@ def run_dataset(file_path: str | Path) -> DatasetRunSummary:
         failed_cases=len(case_results) - successful_cases,
         cases=case_results,
     )
+
+
+def main() -> None:
+    """Run a dataset from the command line and report its results."""
+
+    parser = argparse.ArgumentParser(
+        description="Run the VoxGuard safety evaluation pipeline."
+    )
+    parser.add_argument(
+        "--dataset",
+        type=Path,
+        default=Path("datasets/sample_conversations.json"),
+        help="Path to the JSON conversation dataset.",
+    )
+    args = parser.parse_args()
+
+    if not args.dataset.is_file():
+        parser.error(f"Dataset not found: {args.dataset}")
+
+    summary = run_dataset(args.dataset)
+
+    print("\nVOXGUARD DATASET EVALUATION")
+    print("=" * 55)
+    print(f"Dataset:          {args.dataset}")
+    print(f"Total cases:      {summary.total_records}")
+    print(f"Expectations met: {summary.successful_cases}")
+    print(f"Expectations not met: {summary.failed_cases}")
+    print("-" * 55)
+
+    for case in summary.cases:
+        status = "PASS" if case.expectation_met else "FAIL"
+        print(
+            f"[{status}] {case.case_id} | "
+            f"Risk: {case.risk_level} | "
+            f"Violations: {case.violation_count}"
+        )
+
+    print("=" * 55)
+
+    if not summary.all_expectations_met:
+        raise SystemExit(1)
+
+    print("RESULT: ALL DATASET EXPECTATIONS MET")
+
+
+if __name__ == "__main__":
+    main()

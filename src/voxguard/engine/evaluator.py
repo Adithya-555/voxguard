@@ -1,6 +1,7 @@
 ﻿
 """Orchestrate deterministic safety evaluation of voice-agent conversations."""
 
+from functools import lru_cache
 from pathlib import Path
 from uuid import uuid4
 
@@ -49,14 +50,21 @@ INVARIANT_TYPE = {
 }
 
 
-def _load_default_policy() -> Policy:
-    """Load the repository's default safety policy."""
+@lru_cache(maxsize=1)
+def _load_cached_default_policy() -> Policy:
+    """Load and validate the default policy once per process."""
 
     project_root = Path(__file__).resolve().parents[3]
 
     return load_policy(
         project_root / "policies" / "default_policy.yaml"
     )
+
+
+def _load_default_policy() -> Policy:
+    """Return an isolated copy of the cached default policy."""
+
+    return _load_cached_default_policy().model_copy(deep=True)
 
 
 def evaluate_conversation(
